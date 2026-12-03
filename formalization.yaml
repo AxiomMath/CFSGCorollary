@@ -43,9 +43,11 @@ status:
     - declaration: "CFSGCorollary.exists_closure_pair_eq_top"
       file: "Comparator/Solution.lean"
       comparator_config: "comparator.json"
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
     - declaration: "CFSGCorollary.exists_closure_pair_eq_top_of_classification"
       file: "Comparator/Solution.lean"
       comparator_config: "comparator.json"
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:
   methods:
