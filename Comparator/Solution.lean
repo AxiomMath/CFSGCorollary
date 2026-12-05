@@ -16,7 +16,7 @@ classification, `CFSG.Certified.classification_finite_simple_groups`, then remov
 This file is the only place where that proof is imported, and `Checks.ImportBoundary` checks that
 the conditional theorem does not use it.
 
-The classification is assumed only in universe `0`; `TauCeti.classificationStatement_of_zero`
+The classification is assumed only in universe `0`; `TauCeti.ClassificationStatement.of_universe`
 transfers it to every universe.
 
 ## Main results
@@ -39,7 +39,7 @@ theorem exists_closure_pair_eq_top_of_classification
     (hCFSG : TauCeti.ClassificationStatement.{0}) (G : Type u) [Group G] [Finite G]
     [IsSimpleGroup G] : ∃ a b : G, Subgroup.closure {a, b} = ⊤ := by
   obtain ⟨i, ⟨e⟩⟩ :=
-    TauCeti.classificationStatement_iff.1 (TauCeti.classificationStatement_of_zero hCFSG) G
+    TauCeti.classificationStatement_iff.1 hCFSG.of_universe G
   have : Finite i.Group := Finite.of_equiv G e.toEquiv
   have : IsSimpleGroup i.Group := MulEquiv.isSimpleGroup e.symm
   exact twoGenerated_of_mulEquiv e (twoGenerated_cfsgIndex i)

@@ -69,7 +69,7 @@ private theorem toStd_reflectionWord_take (n : ℕ) (hn : n ≤ m) (v : Fin m �
   induction n generalizing v with
   | zero =>
     funext a
-    simp only [List.take_zero, reflectionWord, List.map_nil, List.prod_nil, Module.End.one_apply,
+    simp only [List.take_zero, reflectionWord, List.map_nil, List.prod_nil, one_apply_eq_self,
       Function.comp_apply]
     congr 1
     ext
@@ -77,7 +77,7 @@ private theorem toStd_reflectionWord_take (n : ℕ) (hn : n ≤ m) (v : Fin m �
     have := a.isLt
     split_ifs <;> omega
   | succ n ih =>
-    rw [take_finRange_succ n (by omega), reflectionWord_append_single, Module.End.mul_apply,
+    rw [take_finRange_succ n (by omega), reflectionWord_append_single, mul_apply_eq_comp,
       ih (by omega), toStd_reflection]
     funext a
     simp only [Function.comp_apply]
@@ -103,7 +103,7 @@ private theorem toStd_reflectionWord_pow (n : ℕ) (v : Fin m → ℤ) :
   induction n generalizing v with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, toStd_reflectionWord, Function.iterate_succ']
+    rw [pow_succ, mul_apply_eq_comp, ih, toStd_reflectionWord, Function.iterate_succ']
     rfl
 
 private theorem weylWordPerm_val (a : Fin (m + 1)) :
@@ -167,9 +167,9 @@ theorem reflectionWord_reverse_single_zero (hm : 1 ≤ m) :
       -highestRoot m := by
   have h := reflectionWord_highestRoot hm
   have h2 := congrArg (reflectionWord (CartanMatrix.A m) (List.finRange m).reverse) h
-  rw [← Module.End.mul_apply,
+  rw [← mul_apply_eq_comp,
     reflectionWord_reverse_mul (TauCeti.isFiniteType_cartanMatrix_A m).apply_self, map_neg,
-    Module.End.one_apply] at h2
+    one_apply_eq_self] at h2
   simp [h2]
 
 private theorem toStd_partialSumRoot (i : ℕ) (a : Fin (m + 1)) :

@@ -45,12 +45,12 @@ private theorem wordInv_apply (γ : Fin 4 → ℤ) :
 
 private theorem word_pow_apply (k : ℕ) (γ : Fin 4 → ℤ) :
     (coxeterElement ^ k) γ = (weylWordRoot cartan coxeterList)^[k] γ := by
-  rw [Module.End.pow_apply]
+  rw [pow_apply_eq_iterate]
   congr 1
 
 private theorem wordInv_pow_apply (k : ℕ) (γ : Fin 4 → ℤ) :
     (coxeterElementInv ^ k) γ = (weylWordRootInv cartan coxeterList)^[k] γ := by
-  rw [Module.End.pow_apply]
+  rw [pow_apply_eq_iterate]
   congr 1
 
 private theorem commutatorElement_mul_mul_eq_left {G : Type*} [Group G] {a b a' b' : G}
@@ -329,10 +329,16 @@ theorem closure_pair_eq_top_of_card_eq_two
   have hω1 := hω 1 hp1 hn1
   have hp2 : P (simpleRoot 2) := by
     rw [simpleRoot_two]
-    simpa using (hPw _ (hPs 1 _ (hPw rootSCardTwoSum hP₂ 4).2 hω1) 1).1
+    unfold simpleReflection
+    have hP := (hPw _ (hPs 1 _ (hPw rootSCardTwoSum hP₂ 4).2 hω1) 1).1
+    rw [pow_one] at hP
+    exact hP
   have hn2 : P (-simpleRoot 2) := by
     rw [neg_simpleRoot_two]
-    simpa using (hPw _ (hPs 1 _ (hPw rootSCardTwoSum hP₂ 2).1 hω1) 1).1
+    unfold simpleReflection
+    have hP := (hPw _ (hPs 1 _ (hPw rootSCardTwoSum hP₂ 2).1 hω1) 1).1
+    rw [pow_one] at hP
+    exact hP
   have hω2 := hω 2 hp2 hn2
   have hp3 : P (simpleRoot 3) := by
     rw [simpleRoot_three]; exact hPs 2 _ (hPw rootSCardTwoSum hP₂ 4).2 hω2

@@ -78,7 +78,7 @@ theorem eq_top_of_weylWordElement_mem_of_rootElement_mem
     | zero => intro γ hγ; simpa using hγ
     | succ n ih =>
       intro γ hγ
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       exact hW _ (ih γ hγ)
   have hpowi : ∀ n : ℕ, ∀ γ, S γ → S ((coxeterElementInv ^ n) γ) := by
     intro n
@@ -86,7 +86,7 @@ theorem eq_top_of_weylWordElement_mem_of_rootElement_mem
     | zero => intro γ hγ; simpa using hγ
     | succ n ih =>
       intro γ hγ
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
       exact hWi _ (ih γ hγ)
   have hneg : S (-simpleRoot 7) := by
     have := hpow 15 (simpleRoot 7) ⟨ha7, ha⟩

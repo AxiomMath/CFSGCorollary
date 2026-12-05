@@ -62,7 +62,7 @@ private theorem exists_theta_ne {K : Type} [Field K] [Finite K] {q : ℕ} (hq : 
   have := Fintype.ofFinite K
   have hne : (Polynomial.X ^ q - Polynomial.X : Polynomial K) ≠ 0 := by
     intro h0
-    have := congrArg (fun p ↦ Polynomial.coeff p q) h0
+    have := congrArg (fun (p : Polynomial K) ↦ p.coeff q) h0
     have hq1 : (1 : ℕ) ≠ q := by omega
     simp [Polynomial.coeff_X, hq1] at this
   have hdeg : (Polynomial.X ^ q - Polynomial.X : Polynomial K).natDegree ≤ q :=

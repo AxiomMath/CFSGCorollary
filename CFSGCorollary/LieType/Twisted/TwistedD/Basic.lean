@@ -148,10 +148,9 @@ theorem planeRefl_smul (a' p : Fin 2 → K) (s : K) :
 theorem planeRefl_planeOne_fieldCoord (t : ShortField b c) :
     planeRefl b c planeOne (fieldCoord t) = -fieldCoord (star t) := by
   ext k
-  fin_cases k <;>
-  · simp [planeRefl, planeOne, polarPlane, planeNorm, fieldCoord, QuadraticAlgebra.re_star,
-      QuadraticAlgebra.im_star]
-    <;> ring
+  fin_cases k <;> simp [planeRefl, planeOne, polarPlane, planeNorm, fieldCoord,
+    QuadraticAlgebra.re_star, QuadraticAlgebra.im_star]
+  ring
 
 /-- `planeNorm a • planeRefl a (planeRefl planeOne ·)` is multiplication by `a ^ 2` in field
 coordinates. -/

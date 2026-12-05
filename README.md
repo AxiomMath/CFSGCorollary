@@ -54,23 +54,42 @@ The classification gives `G ≃* i.Group` for an index `i` on TauCeti's list, an
 
 ## Build
 
-The build uses Lean `v4.35.0-rc3`. Mathlib and TauCeti are pinned to the revisions CFSG uses.
+The build uses Lean `v4.36.0`. Mathlib and TauCeti are pinned to the revisions used by the
+cached CFSG commit.
 
-CFSG publishes prebuilt files for Linux x86_64 only, and they take about 230 GB of disk. To download them, along with Mathlib's and TauCeti's, and build:
+CFSG publishes prebuilt files for Linux x86_64. Allow about 270 GiB of disk for the checkout and
+cache. Restore CFSG and its dependencies together before building. Run the commands below in
+Bash from the repository root.
 
-```sh
+```bash
 ulimit -s 1048576
-export RUST_MIN_STACK=1073741824 LAKE_ARTIFACT_CACHE=true
+ulimit -Sn 262144
+export RUST_MIN_STACK=1073741824
+export LAKE_CACHE_DIR="$PWD/.lake/cache"
 curl -fsSLO https://cfsg-downloads.axiommath.workers.dev/lake/lake-cache-get-fast.sh
-bash lake-cache-get-fast.sh .
-lake build
+LAKE_ARTIFACT_CACHE=true bash lake-cache-get-fast.sh .
 ```
 
-On other platforms, Lake compiles the parts of CFSG it needs from source.
+Use a fresh checkout for this procedure. Locally built Mathlib files can invalidate the CFSG
+cache. Continue once the restore output confirms that CFSG's artifacts were downloaded and
+unpacked. The first Lake command checks the CFSG artifacts without compiling any modules.
+`--old` lets Lake use source modification times when restored dependency traces have different
+hashes. Use it for this fresh cached build only.
 
-If you have built any Mathlib module yourself with this toolchain, the downloaded files won't match and Lake will rebuild CFSG from source. To avoid this, start with an empty Lake cache (`~/.elan/toolchains/<toolchain>/lake/cache`) and `.lake` directory.
+```bash
+unset LAKE_ARTIFACT_CACHE
+mapfile -t cfsg_targets < <(
+  git ls-files -z '*.lean' |
+    xargs -0 awk '/^(public |private |meta )?import (all )?CFSG\./ { print "@cfsg/+" $NF }' |
+    sort -u
+)
+lake --old build --no-build "${cfsg_targets[@]}" && lake --old build
+```
 
-The build prints the axioms each theorem depends on, and two expected `sorry` warnings from `Comparator/Challenge.lean`. To build only the library, run `lake build CFSGCorollary`. It doesn't import CFSG's proof of the classification.
+The build prints the axioms each theorem depends on, and two expected `sorry` warnings from
+`Comparator/Challenge.lean`. To build only the library after restoring the cache, run
+`lake --old build CFSGCorollary`. This target checks the group-model proofs used by the
+conditional theorem.
 
 [`comparator.json`](comparator.json) lists both theorems, but neither has been checked with comparator (due to time constraints).
 

@@ -60,7 +60,7 @@ theorem quadForm_weylAction {I : Type} [Fintype I] [DecidableEq I] {A : Matrix I
     quadForm A (weylAction hA w (Pi.single i 1)) = 2 := by
   induction w using (coxeterMatrix hA).toCoxeterSystem.simple_induction_left with
   | one =>
-    simp only [map_one, Module.End.one_apply]
+    simp only [map_one, one_apply_eq_self]
     simp [quadForm, dotProduct, Pi.single_apply, Matrix.mulVec, hA.apply_self]
   | mul_simple_left w j ih =>
     rw [weylAction_mul_apply, weylAction_simple, quadForm_reflection hs (hA.apply_self j), ih]

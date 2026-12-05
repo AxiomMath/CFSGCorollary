@@ -82,7 +82,7 @@ private theorem closure_pair_eq_top (hm : 3 ≤ m)
     | succ k ih =>
       intro γ hγ h1
       obtain ⟨h2, h3⟩ := ih γ hγ h1
-      rw [pow_succ', Module.End.mul_apply, reflectionWord_apply]
+      rw [pow_succ', mul_apply_eq_comp, reflectionWord_apply]
       exact ⟨weylWordRoot_mem_roots _ _ h2, Wstep _ hω _ h2 h3⟩
   -- simple roots `α_i`, `i ≤ m - 2`
   have hlow : ∀ (i : Fin m), i.val + 2 ≤ m → ∀ γ : Fin m → ℤ,

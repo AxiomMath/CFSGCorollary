@@ -129,7 +129,7 @@ theorem toStd_prefixWord_apply {m : ℕ} (v : Fin m → ℤ) :
     intro hj a
     have hj' : j < m := by omega
     have hlt : (⟨j, hj'⟩ : Fin m).val + 1 < m := by simp; omega
-    rw [prefixWord_succ hj', Module.End.mul_apply, toStd_reflection_of_lt hlt, Function.comp_apply,
+    rw [prefixWord_succ hj', mul_apply_eq_comp, toStd_reflection_of_lt hlt, Function.comp_apply,
       ih hj']
     by_cases h1 : a.val < j
     · have : Equiv.swap (⟨j, hj'⟩ : Fin m) ⟨(⟨j, hj'⟩ : Fin m).val + 1, hlt⟩ a = a :=
@@ -165,7 +165,7 @@ theorem toStd_reflectionWord_coxeterList (m : ℕ) (v : Fin m → ℤ) :
     have := prefixWord_succ hm1
     rwa [Nat.sub_add_cancel hm] at this
   funext a
-  rw [hw, hs, Module.End.mul_apply, toStd_reflection_of_not_lt hlt]
+  rw [hw, hs, mul_apply_eq_comp, toStd_reflection_of_not_lt hlt]
   beta_reduce
   rw [toStd_prefixWord_apply _ _ hm1]
   by_cases h : a.val + 1 < m
@@ -181,7 +181,7 @@ theorem toStd_reflectionWord_pow (m : ℕ) (k : ℕ) (v : Fin m → ℤ) :
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, toStd_reflectionWord_coxeterList, ih,
+    rw [pow_succ', mul_apply_eq_comp, toStd_reflectionWord_coxeterList, ih,
       Function.iterate_succ_apply']
 
 theorem negacyclicShift_apply {m : ℕ} (u : Fin m → ℤ) (a : Fin m) :
@@ -369,8 +369,8 @@ theorem weylWordElement_pow_conj {m : ℕ} {F : Type} [Field F] [CharP F 2] (k :
     obtain ⟨h1, h2⟩ := ih
     obtain ⟨h3, h4⟩ := weylWordElement_conj (F := F) (coxeterList m) h2
     refine ⟨?_, ?_⟩
-    · rw [pow_succ', pow_succ', Module.End.mul_apply, mul_conj_mul, h1, h3]
-    · rw [pow_succ', Module.End.mul_apply]; exact h4
+    · rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_conj_mul, h1, h3]
+    · rw [pow_succ', mul_apply_eq_comp]; exact h4
 
 theorem weylWordElement_pow_conj_eq_elt {m : ℕ} {F : Type} [Field F] [CharP F 2] (k : ℕ)
     {β : Fin m → ℤ} (hβ : β ∈ CFSG.LieType.RootSystem.roots (isFiniteType_cartanC m) ∅)

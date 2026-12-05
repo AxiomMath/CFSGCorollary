@@ -195,7 +195,7 @@ private theorem stdWeylWord_pow_singleNat {a : ℕ} (x : ℤ) (k : ℕ) (h : a +
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, ih (by omega), stdWeylWord_singleNat (by omega),
+    rw [pow_succ', mul_apply_eq_comp, ih (by omega), stdWeylWord_singleNat (by omega),
       ite_eq_left (by omega)]
     rfl
 
@@ -206,7 +206,7 @@ private theorem stdWeylWord_pow_m_singleNat {a : ℕ} (ha : a < m) (x : ℤ) :
     rw [← pow_succ', ← pow_add]
     congr 1
     omega
-  rw [e, Module.End.mul_apply, Module.End.mul_apply, stdWeylWord_pow_singleNat x _ (by omega),
+  rw [e, mul_apply_eq_comp, mul_apply_eq_comp, stdWeylWord_pow_singleNat x _ (by omega),
     stdWeylWord_singleNat (by omega), ite_eq_right (by omega),
     stdWeylWord_pow_singleNat _ _ (by omega)]
   simp
@@ -214,7 +214,7 @@ private theorem stdWeylWord_pow_m_singleNat {a : ℕ} (ha : a < m) (x : ℤ) :
 private theorem stdWeylWord_pow_m : stdWeylWord m ^ m = -1 := by
   apply LinearMap.pi_ext
   intro i x
-  rw [single_eq_singleNat, LinearMap.neg_apply, Module.End.one_apply,
+  rw [single_eq_singleNat, LinearMap.neg_apply, one_apply_eq_self,
     stdWeylWord_pow_m_singleNat i.2]
   funext b
   simp only [singleNat, Pi.neg_apply]
@@ -245,7 +245,7 @@ private theorem toStd_prefixProd (k : ℕ) (hk : k < m) (γ : Fin m → ℤ) (a 
     simp [prefixProd]
   | succ k ih =>
     have hk' : k < m := by omega
-    rw [prefixProd_succ hk', Module.End.mul_apply]
+    rw [prefixProd_succ hk', mul_apply_eq_comp]
     have hj0 : prefixProdIndex m k a < m := by
       have := a.2
       unfold prefixProdIndex
@@ -277,7 +277,7 @@ private theorem toStd_reflectionWord (hm : 1 ≤ m) (γ : Fin m → ℤ) :
       prefixProd m (m - 1) * reflection (cartanC m) ⟨m - 1, by omega⟩ := by
     have := prefixProd_succ (m := m) (k := m - 1) (by omega)
     rwa [show m - 1 + 1 = m by omega] at this
-  rw [e, e2, Module.End.mul_apply]
+  rw [e, e2, mul_apply_eq_comp]
   funext a
   have hj0 : prefixProdIndex m (m - 1) a < m := by
     have := a.2
@@ -303,7 +303,7 @@ private theorem toStd_reflectionWord_pow (hm : 1 ≤ m) (k : ℕ) (γ : Fin m �
   induction k generalizing γ with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, toStd_reflectionWord hm, pow_succ, Module.End.mul_apply]
+    rw [pow_succ, mul_apply_eq_comp, ih, toStd_reflectionWord hm, pow_succ, mul_apply_eq_comp]
 
 private def cocharacterNat (m k : ℕ) : ℤ :=
   if k = 0 then 0 else if k + 1 = m ∧ 3 ≤ m then 2 else 1
@@ -529,8 +529,8 @@ theorem reflectionWord_pow_add_rootS (hm : 2 ≤ m) (i : Fin m) (hi : i.val + 2 
     (reflectionWord (cartanC m) (List.finRange m) ^ (m + i.val)) (rootS m (by omega)) =
       Pi.single i 1 := by
   apply toStd_inj
-  rw [toStd_reflectionWord_pow (by omega), pow_add, Module.End.mul_apply, stdWeylWord_pow_m,
-    LinearMap.neg_apply, Module.End.one_apply, toStd_rootS hm, map_sub,
+  rw [toStd_reflectionWord_pow (by omega), pow_add, mul_apply_eq_comp, stdWeylWord_pow_m,
+    LinearMap.neg_apply, one_apply_eq_self, toStd_rootS hm, map_sub,
     stdWeylWord_pow_singleNat _ _ (by omega), stdWeylWord_pow_singleNat _ _ (by omega),
     toStd_single_eq_singleNat_of_lt (by omega)]
   funext a
@@ -554,7 +554,7 @@ theorem reflectionWord_pow_two_mul_pred_rootR (hm : 2 ≤ m) :
       Pi.single (⟨m - 1, by omega⟩ : Fin m) 1 := by
   apply toStd_inj
   rw [show 2 * m - 1 = m + (m - 1) by omega, toStd_reflectionWord_pow (by omega), pow_add,
-    Module.End.mul_apply, stdWeylWord_pow_m, LinearMap.neg_apply, Module.End.one_apply,
+    mul_apply_eq_comp, stdWeylWord_pow_m, LinearMap.neg_apply, one_apply_eq_self,
     toStd_rootR hm, stdWeylWord_pow_singleNat _ _ (by omega), toStd_single_last (by omega)]
   funext a
   simp only [singleNat, Pi.neg_apply]

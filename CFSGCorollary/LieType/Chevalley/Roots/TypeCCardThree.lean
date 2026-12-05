@@ -107,7 +107,7 @@ private theorem toStd_prod_range'_apply (hm : 0 < m) :
   | succ n ih =>
     intro k hk v a
     have hkm : k < m := by omega
-    rw [List.range'_succ, List.map_cons, List.prod_cons, Module.End.mul_apply]
+    rw [List.range'_succ, List.map_cons, List.prod_cons, mul_apply_eq_comp]
     simp only [reflectionNat, hkm, dite_true]
     by_cases hk1 : k + 1 < m
     · rw [toStd_reflection_apply_of_lt hk1]
@@ -159,13 +159,13 @@ private theorem extendByZero_toStd_reflectionWord_pow (hm : 0 < m) :
   induction k with
   | zero =>
     intro _ v n
-    simp only [pow_zero, Module.End.one_apply, stdWeylWordPow]
+    simp only [pow_zero, one_apply_eq_self, stdWeylWordPow]
     by_cases h : n < m
     · simp [h]
     · simp [h, extendByZero]
   | succ k ih =>
     intro hk v n
-    rw [pow_succ', Module.End.mul_apply, extendByZero_toStd_reflectionWord hm, ih (by omega),
+    rw [pow_succ', mul_apply_eq_comp, extendByZero_toStd_reflectionWord hm, ih (by omega),
       ih (by omega)]
     simp only [stdWeylWordPow]
     split_ifs <;> first | omega | rfl | (try simp only [neg_inj]); (congr 1; omega)
@@ -225,7 +225,7 @@ theorem reflectionWord_reverse_partialSumRoot (hm : 3 ≤ m) :
       (⟨m - 1, by omega⟩ : Fin m) (by simp; omega), hTu]
     simp only [extendByZero, Pi.sub_apply, Pi.neg_apply, Pi.single_apply, Fin.ext_iff]
     split_ifs <;> omega
-  rw [← hw, ← Module.End.mul_apply,
+  rw [← hw, ← mul_apply_eq_comp,
     reflectionWord_reverse_mul (isFiniteType_cartanC m).apply_self]
   rfl
 

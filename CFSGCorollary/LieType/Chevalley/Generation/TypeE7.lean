@@ -76,7 +76,7 @@ theorem eq_top_of_rootElement_mem_of_weylWordElement_mem
       obtain ⟨hm1, -, ε', ε2, hε', hε2, h'⟩ := system.weylWordElement_conj coxeterList _ hm
       have hs : (coxeterElement ^ (n + 1)) γ =
           weylWordRoot cartan coxeterList ((coxeterElement ^ n) γ) := by
-        rw [hword, pow_succ', Module.End.mul_apply]
+        rw [hword, pow_succ', mul_apply_eq_comp]
       refine ⟨ε' * ε, ?_, ?_, fun u ↦ ?_⟩
       · rcases hε with rfl | rfl <;> rcases hε' with rfl | rfl <;> simp
       · rw [hs]; exact hm1
@@ -121,25 +121,25 @@ theorem eq_top_of_rootElement_mem_of_weylWordElement_mem
     rw [smul_simpleRoot_five ε hε]; exact hWm _ (hA ε hε)
   have T4 : ∀ ε : ℤ, (ε = 1 ∨ ε = -1) → ε • simpleRoot 4 ∈ R := by
     intro ε hε
-    rw [smul_simpleRoot_four ε hε, pow_two, Module.End.mul_apply]
+    rw [smul_simpleRoot_four ε hε, pow_two, mul_apply_eq_comp]
     exact hWm _ (hWm _ (hA ε hε))
   have T3 : ∀ ε : ℤ, (ε = 1 ∨ ε = -1) → ε • simpleRoot 3 ∈ R := by
     intro ε hε
-    rw [smul_simpleRoot_three ε hε, pow_three, Module.End.mul_apply, Module.End.mul_apply]
+    rw [smul_simpleRoot_three ε hε, pow_three, mul_apply_eq_comp, mul_apply_eq_comp]
     exact hWm _ (hWm _ (hWm _ (hA ε hε)))
   have ω3 := hωj 3 T3
   have ω4 := hωj 4 T4
   have T2 : ∀ ε : ℤ, (ε = 1 ∨ ε = -1) → ε • simpleRoot 2 ∈ R := by
     intro ε hε
-    rw [smul_simpleRoot_two ε hε, pow_two, Module.End.mul_apply]
+    rw [smul_simpleRoot_two ε hε, pow_two, mul_apply_eq_comp]
     exact hS 3 ω3 _ (hWi _ (hWi _ (hA _ (hneg ε hε))))
   have T0 : ∀ ε : ℤ, (ε = 1 ∨ ε = -1) → ε • simpleRoot 0 ∈ R := by
     intro ε hε
-    rw [smul_simpleRoot_zero ε hε, pow_two, Module.End.mul_apply]
+    rw [smul_simpleRoot_zero ε hε, pow_two, mul_apply_eq_comp]
     exact hWm _ (hS 3 ω3 _ (hWi _ (hWi _ (hA _ (hneg ε hε)))))
   have T1 : ∀ ε : ℤ, (ε = 1 ∨ ε = -1) → ε • simpleRoot 1 ∈ R := by
     intro ε hε
-    rw [smul_simpleRoot_one ε hε, pow_three, Module.End.mul_apply, Module.End.mul_apply]
+    rw [smul_simpleRoot_one ε hε, pow_three, mul_apply_eq_comp, mul_apply_eq_comp]
     exact hS 3 ω3 _ (hS 4 ω4 _ (hWi _ (hWi _ (hWi _ (hA _ (hneg ε hε))))))
   have T : ∀ (i : Fin 7) (ε : ℤ), (ε = 1 ∨ ε = -1) → ε • simpleRoot i ∈ R := by
     intro i

@@ -53,7 +53,7 @@ theorem rootGroupIn_word_pow (system : SteinbergSystem cartan isFiniteType K G)
   induction n with
   | zero => simpa using And.intro h h
   | succ n ih =>
-    rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply]
+    rw [pow_succ', pow_succ', mul_apply_eq_comp, mul_apply_eq_comp]
     exact ⟨(rootGroupIn_reflectionWord system F coxeterList hg ih.1).1,
       (rootGroupIn_reflectionWord system F coxeterList hg ih.2).2⟩
 

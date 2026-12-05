@@ -125,12 +125,12 @@ private theorem nHatE_mul_torE_mul_inv (σ : K →+* K) (t : Kˣ) :
     rw [hu1]
     simp only [Pi.mul_apply, Pi.mulSingle_eq_same, Pi.mulSingle_eq_of_ne nd_zero_ne_nd_one,
       Pi.mulSingle_eq_of_ne nd_zero_ne_nd_three, hu0, hu2, chiHom_nd_zero, mul_one]
-    try group
+    group
   have hv1 : u1 (nd 1) = (Units.map σ.toMonoidHom t)⁻¹ := by
     rw [hu1]
     simp only [Pi.mul_apply, Pi.mulSingle_eq_same, Pi.mulSingle_eq_of_ne nd_one_ne_nd_zero,
       Pi.mulSingle_eq_of_ne nd_one_ne_nd_three, hu1', hu2, chiHom_nd_one, mul_one]
-    try group
+    group
   have hv2 : u1 (nd 2) = 1 := by
     rw [hu1]
     simp only [Pi.mul_apply, Pi.mulSingle_eq_of_ne nd_two_ne_nd_zero,
@@ -140,7 +140,7 @@ private theorem nHatE_mul_torE_mul_inv (σ : K →+* K) (t : Kˣ) :
     rw [hu1]
     simp only [Pi.mul_apply, Pi.mulSingle_eq_same, Pi.mulSingle_eq_of_ne nd_three_ne_nd_zero,
       Pi.mulSingle_eq_of_ne nd_three_ne_nd_one, hu2, hu3, chiHom_nd_three, mul_one, one_mul]
-    try group
+    group
   have hc2 : chiHom (nd 2) u1 = (normU σ t)⁻¹ := by
     rw [chiHom_nd_two, hv0, hv1, hv2, hv3]
     simp only [normU, mul_inv, one_zpow, mul_one]

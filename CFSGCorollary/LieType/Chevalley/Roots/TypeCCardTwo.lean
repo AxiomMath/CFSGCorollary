@@ -98,14 +98,14 @@ private theorem toStd_reflectionProdDownToZero_apply (n : ℕ) (hn : n < m) (v :
   induction n generalizing i with
   | zero =>
     rw [reflectionProdDownToZero_zero]
-    simp only [Module.End.one_apply]
+    simp only [one_apply_eq_self]
     by_cases h : i.val = 0
     · have e : i = ⟨0, by omega⟩ := Fin.ext h
       subst e
       simp [extendByZero, show 0 < m by omega]
     · simp [h, extendByZero_val]
   | succ n ih =>
-    rw [reflectionProdDownToZero_succ, Module.End.mul_apply]
+    rw [reflectionProdDownToZero_succ, mul_apply_eq_comp]
     have hn' : n < m := by omega
     have hr : reflectionNat m n = reflection (cartanC m) ⟨n, hn'⟩ := by simp [reflectionNat, hn']
     rw [hr, toStd_reflection_of_lt (k := ⟨n, hn'⟩) (by simpa using hn)]
@@ -134,7 +134,7 @@ private theorem toStd_reflectionWord_coxeterList (hm : 0 < m) (v : Fin m → ℤ
     toStd m (reflectionWord (cartanC m) (coxeterList m) v) = stdWeylWord m (toStd m v) := by
   rw [reflectionWord_coxeterList]
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 1 := ⟨m - 1, by omega⟩
-  rw [reflectionProdDownToZero_succ, Module.End.mul_apply]
+  rw [reflectionProdDownToZero_succ, mul_apply_eq_comp]
   have hr : reflectionNat (n + 1) n = reflection (cartanC (n + 1)) ⟨n, by omega⟩ := by
     simp [reflectionNat]
   rw [hr, toStd_reflection_of_not_lt (k := ⟨n, by omega⟩) (by simp)]
@@ -191,7 +191,7 @@ private theorem toStd_coxeterElement_pow (hm : 0 < m) (k : ℕ) (v : Fin m → �
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, toStd_reflectionWord_coxeterList hm, ih,
+    rw [pow_succ', mul_apply_eq_comp, toStd_reflectionWord_coxeterList hm, ih,
       Function.iterate_succ_apply']
 
 private theorem coxeterElement_pow_m (hm : 0 < m) (v : Fin m → ℤ) :
@@ -225,7 +225,7 @@ private theorem exists_coxeterElement_pow_single (hm : 3 ≤ m) (i : Fin m) (hi 
   rcases hγ with rfl | rfl
   · exact ⟨_, key⟩
   · refine ⟨m - 2 - i.val + m, ?_⟩
-    rw [pow_add, Module.End.mul_apply, coxeterElement_pow_m (by omega), map_neg, key]
+    rw [pow_add, mul_apply_eq_comp, coxeterElement_pow_m (by omega), map_neg, key]
 
 private theorem rootR_apply (a : Fin m) : rootR m a = if a.val ≤ m - 2 then 1 else 0 := by
   simp [rootR, partialSumRoot, Finset.sum_apply, Pi.single_apply]
@@ -296,11 +296,11 @@ private theorem toStd_reflectionProdDownToOne_apply (n : ℕ) (hn : n + 2 ≤ m)
   induction n generalizing i with
   | zero =>
     rw [reflectionProdDownToOne_zero]
-    simp only [Module.End.one_apply]
+    simp only [one_apply_eq_self]
     split_ifs
     all_goals (rw [← extendByZero_val (toStd m v) i] <;> (congr 1 <;> omega))
   | succ n ih =>
-    rw [reflectionProdDownToOne_succ, Module.End.mul_apply]
+    rw [reflectionProdDownToOne_succ, mul_apply_eq_comp]
     have hn' : n + 1 < m := by omega
     have hr : reflectionNat m (n + 1) = reflection (cartanC m) ⟨n + 1, hn'⟩ := by
       simp [reflectionNat, hn']

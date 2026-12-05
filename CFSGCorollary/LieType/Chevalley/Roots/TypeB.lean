@@ -74,8 +74,8 @@ private theorem toStdB_prod_drop (m : ℕ) (γ : Fin m → ℤ) :
   | zero =>
     intro j hj
     rw [hdrop j (by omega), List.drop_of_length_le (by simp; omega)]
-    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, Module.End.mul_apply,
-      Module.End.one_apply]
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_apply_eq_comp,
+      one_apply_eq_self]
     rw [toStdB_reflection, stdReflB_of_not_lt m (by simp; omega)]
     funext a
     simp only [stdWeylWordDrop]
@@ -89,7 +89,7 @@ private theorem toStdB_prod_drop (m : ℕ) (γ : Fin m → ℤ) :
   | succ d ih =>
     intro j hj
     rw [hdrop j (by omega)]
-    simp only [List.map_cons, List.prod_cons, Module.End.mul_apply]
+    simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp]
     rw [toStdB_reflection, ih (j + 1) (by omega),
       stdReflB_of_lt m (k := ⟨j, by omega⟩) (by simp; omega)]
     funext a
@@ -127,7 +127,7 @@ private theorem toStdB_reflectionWord_pow (hm : 0 < m) (k : ℕ) (γ : Fin m →
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, toStdB_reflectionWord hm, ih, Function.iterate_succ_apply']
+    rw [pow_succ', mul_apply_eq_comp, toStdB_reflectionWord hm, ih, Function.iterate_succ_apply']
 
 private theorem stdWeylWord_iterate (hm : 0 < m) (e : Fin m → ℤ) : ∀ k, k ≤ m → ∀ a : Fin m,
     (stdWeylWord m)^[k] e a =
@@ -318,7 +318,7 @@ theorem reflectionWord_pow_rootS (hm : 3 ≤ m) (i : Fin m) (hi : i.val + 2 ≤ 
 theorem reflectionWord_pow_add_rootS (hm : 3 ≤ m) (i : Fin m) (hi : i.val + 2 ≤ m) :
     (reflectionWord (cartanB m) (List.finRange m) ^ (m + i.val)) (rootS m (by omega)) =
       Pi.single i 1 := by
-  rw [pow_add, Module.End.mul_apply, reflectionWord_pow_rootS hm i hi,
+  rw [pow_add, mul_apply_eq_comp, reflectionWord_pow_rootS hm i hi,
     reflectionWord_pow_m (by omega),
     neg_neg]
 
@@ -339,7 +339,7 @@ theorem reflectionWord_pow_two_mul_pred_rootR (hm : 3 ≤ m) :
     (reflectionWord (cartanB m) (List.finRange m) ^ (2 * m - 1)) (rootR m) =
       Pi.single (⟨m - 1, by omega⟩ : Fin m) 1 := by
   have : 2 * m - 1 = m + (m - 1) := by omega
-  rw [this, pow_add, Module.End.mul_apply, reflectionWord_pow_pred_rootR hm, map_neg,
+  rw [this, pow_add, mul_apply_eq_comp, reflectionWord_pow_pred_rootR hm, map_neg,
     reflectionWord_pow_m (by omega), neg_neg]
 
 private theorem reflectionWord_finRange_reverse_apply (hm : 0 < m) (γ : Fin m → ℤ) :
@@ -351,10 +351,10 @@ private theorem reflectionWord_finRange_reverse_apply (hm : 0 < m) (γ : Fin m �
   have h2 := reflectionWord_pow_m hm γ
   have h2' : (reflectionWord (cartanB m) (List.finRange m) ^ ((m - 1) + 1)) γ = -γ := by
     rwa [Nat.sub_add_cancel hm]
-  rw [pow_succ', Module.End.mul_apply] at h2'
+  rw [pow_succ', mul_apply_eq_comp] at h2'
   have h4 := congrArg (reflectionWord (cartanB m) (List.finRange m).reverse) h2'
-  rw [← Module.End.mul_apply, h1, map_neg] at h4
-  simp only [Module.End.one_apply] at h4
+  rw [← mul_apply_eq_comp, h1, map_neg] at h4
+  simp only [one_apply_eq_self] at h4
   rw [h4, neg_neg]
 
 /-- `e(w⁻¹ r) = 1`. -/

@@ -45,7 +45,7 @@ private theorem word_pow_apply (k : ℕ) (ρ : Fin 2 → ℤ) :
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [Function.iterate_succ_apply', ← ih, pow_succ', Module.End.mul_apply, word_apply]
+    rw [Function.iterate_succ_apply', ← ih, pow_succ', mul_apply_eq_comp, word_apply]
 
 /-- [Steinberg1962] 3.12 for `G₂`, `|K| ≥ 3`: `G = ⟨h_μ(k), x_r(1) x_s(1) ω(L)⟩` for a generator
 `k` of `Kˣ`. -/

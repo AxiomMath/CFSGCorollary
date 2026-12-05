@@ -168,7 +168,7 @@ theorem roots_eq :
       exact Or.inr (CFSG.LieType.RootSystem.weylAction_simple_single hA 0)
     · left; simp
     · intro w w' h h'
-      rw [map_mul, Module.End.mul_apply]
+      rw [map_mul, mul_apply_eq_comp]
       rcases h' with h' | h'
       · rw [h']; exact h
       · rw [h', map_neg]

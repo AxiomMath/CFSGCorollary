@@ -47,6 +47,7 @@ theorem reflectionWord_eq_weylAction {I : Type} [Fintype I] [DecidableEq I] {A :
   unfold reflectionWord
   rw [map_list_prod, List.map_map]
   congr 1
+  exact List.map_congr_left fun i _ ↦ (CFSG.LieType.RootSystem.weylAction_simple hA i).symm
 
 theorem reflectionWord_reverse_mul {I : Type} [Fintype I] [DecidableEq I] {A : Matrix I I ℤ}
     (hA : ∀ i, A i i = 2) (L : List I) : reflectionWord A L.reverse * reflectionWord A L = 1 := by
@@ -66,7 +67,7 @@ theorem reflectionWord_mul_reflectionWord_reverse {I : Type} [Fintype I] [Decida
 theorem reflectionWord_reverse_apply_of_eq {I : Type} [Fintype I] [DecidableEq I]
     {A : Matrix I I ℤ} (hA : ∀ i, A i i = 2) (L : List I) {ρ γ : I → ℤ}
     (h : reflectionWord A L ρ = γ) : reflectionWord A L.reverse γ = ρ := by
-  rw [← h, ← Module.End.mul_apply, reflectionWord_reverse_mul hA, Module.End.one_apply]
+  rw [← h, ← mul_apply_eq_comp, reflectionWord_reverse_mul hA, one_apply_eq_self]
 
 /-- `ω(L) = ω_{l₁} ⋯ ω_{l_k}` with `ωᵢ = weylElement x i 1`. -/
 def weylWordElement {K G : Type*} [Field K] [Group G] {rank : ℕ}
@@ -108,7 +109,7 @@ theorem reflectionWord_apply (A : Matrix (Fin rank) (Fin rank) ℤ) (L : List (F
   | cons i L ih =>
     simp only [reflectionWord, weylWordRoot, List.map_cons, List.prod_cons,
       List.foldr_cons] at ih ⊢
-    rw [Module.End.mul_apply, ih]
+    rw [mul_apply_eq_comp, ih]
 
 theorem reflectionWord_reverse_apply (A : Matrix (Fin rank) (Fin rank) ℤ) (L : List (Fin rank))
     (γ : Fin rank → ℤ) : reflectionWord A L.reverse γ = weylWordRootInv A L γ := by
@@ -119,7 +120,7 @@ theorem reflectionWord_pow_apply (A : Matrix (Fin rank) (Fin rank) ℤ) (L : Lis
   induction k generalizing γ with
   | zero => rfl
   | succ k ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, Function.iterate_succ_apply, reflectionWord_apply]
+    rw [pow_succ, mul_apply_eq_comp, ih, Function.iterate_succ_apply, reflectionWord_apply]
 
 theorem single_mem_roots (finiteType : TauCeti.IsFiniteType cartan) (i : Fin rank) :
     (Pi.single i 1 : Fin rank → ℤ) ∈ roots finiteType ∅ :=
@@ -170,7 +171,7 @@ theorem weylWordRootInv_weylWordRoot (finiteType : TauCeti.IsFiniteType cartan)
       (finiteType.apply_self i)
     have h2 := congrArg (fun f ↦ f (weylWordRoot cartan L γ)) h
     simp only [weylWordRoot, weylWordRootInv, List.foldr_cons, List.foldl_cons] at ih h2 ⊢
-    simp only [Module.End.mul_apply, Module.End.one_apply] at h2
+    simp only [mul_apply_eq_comp, one_apply_eq_self] at h2
     rw [h2]
     exact ih γ
 

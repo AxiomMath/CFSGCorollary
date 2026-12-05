@@ -87,13 +87,13 @@ theorem toStdD_prod_take (j : ℕ) (hj : j + 1 ≤ m) (γ : Fin m → ℤ) (p : 
   induction j generalizing p with
   | zero =>
     simp only [List.take_zero, List.reverse_nil, List.map_nil, List.prod_nil,
-      Module.End.one_apply, Nat.not_lt_zero, ite_false]
+      one_apply_eq_self, Nat.not_lt_zero, ite_false]
     split_ifs with h
     · rw [← h, extendByZero_val]
     · rfl
   | succ j ih =>
     have hjm : j + 1 < m := by omega
-    rw [prod_take_succ j (by omega), Module.End.mul_apply, toStdD_reflection,
+    rw [prod_take_succ j (by omega), mul_apply_eq_comp, toStdD_reflection,
       stdReflD_of_lt m (k := ⟨j, by omega⟩) hjm]
     simp only [Function.comp]
     by_cases h1 : p.val = j
@@ -123,7 +123,7 @@ theorem toStdD_reflectionWord (hm : 2 ≤ m) (γ : Fin m → ℤ) :
       reflection (cartanD m) ⟨m - 1, by omega⟩ *
         (((List.finRange m).take (m - 1)).reverse.map (reflection (cartanD m))).prod := by
     rw [← h1]; rfl
-  rw [h2, Module.End.mul_apply, toStdD_reflection]
+  rw [h2, mul_apply_eq_comp, toStdD_reflection]
   funext p
   rw [stdReflD_of_not_lt m (k := ⟨m - 1, by omega⟩) (by change ¬m - 1 + 1 < m; omega)]
   simp only [stdWeylWord]
@@ -186,7 +186,7 @@ theorem toStdD_reflectionWord_pow (hm : 2 ≤ m) (k : ℕ) (γ : Fin m → ℤ) 
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [pow_succ', Module.End.mul_apply, toStdD_reflectionWord hm, ih, Function.iterate_succ_apply']
+    rw [pow_succ', mul_apply_eq_comp, toStdD_reflectionWord hm, ih, Function.iterate_succ_apply']
 
 theorem stdWeylWord_iterate (hm : 2 ≤ m) (k : ℕ) (hk : k ≤ m - 1) (x : Fin m → ℤ) (p : Fin m)
     (hp : p.val + 2 ≤ m) :
@@ -427,7 +427,7 @@ theorem exists_reflectionWord_pow_rootC_eq (hm : 4 ≤ m) (i : Fin m) (hi : i.va
   rcases hγ with rfl | rfl
   · exact ⟨_, reflectionWord_pow_rootC hm i hi⟩
   · refine ⟨(m - 1) + (m - 3 - i.val), ?_⟩
-    rw [pow_add, Module.End.mul_apply, reflectionWord_pow_rootC hm i hi,
+    rw [pow_add, mul_apply_eq_comp, reflectionWord_pow_rootC hm i hi,
       reflectionWord_pow_pred_single hm i hi]
 
 /-! ### Odd `m` -/

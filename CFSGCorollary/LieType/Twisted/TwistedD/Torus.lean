@@ -143,13 +143,12 @@ theorem commute_of_mem_torus [Finite K] {x y : spinGroup (quadMinus r K b c)}
     rintro y ⟨j, hj⟩ z hz
     have : torus r hirr ≤ Subgroup.centralizer {y} := by
       refine iSup_le fun i w hw ↦ ?_
-      rw [Subgroup.mem_centralizer_singleton_iff]
-      exact (minusDatum_torus_commute r hirr j i y hj w hw).eq.symm
+      exact Subgroup.mem_centralizer_singleton_iff.2
+        (minusDatum_torus_commute r hirr j i y hj w hw).symm
     exact (Subgroup.mem_centralizer_singleton_iff.1 (this hz)).symm
   have h2 : torus r hirr ≤ Subgroup.centralizer {y} := by
     refine iSup_le fun i w hw ↦ ?_
-    rw [Subgroup.mem_centralizer_singleton_iff]
-    exact (h1 w ⟨i, hw⟩ y hy).eq
+    exact Subgroup.mem_centralizer_singleton_iff.2 (h1 w ⟨i, hw⟩ y hy)
   exact Subgroup.mem_centralizer_singleton_iff.1 (h2 hx)
 
 /-- `ω_k T ω_k⁻¹ ≤ T`. -/
